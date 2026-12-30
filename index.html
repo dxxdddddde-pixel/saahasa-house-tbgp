@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Saahasa House — A Little Wish For You</title>
+  <meta name="description" content="A little letter is waiting at Saahasa House. Open the letterbox, read the letter, and turn the wish card.">
+  <meta name="theme-color" content="#1c0d2b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8C%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="assets/birthday-poster.jpg" as="image">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/scene.css">
+  <link rel="stylesheet" href="css/overlay.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <main class="experience" id="experience" data-stage="closed">
+    <!-- ============ SKY & DISTANT SCENERY ============ -->
+    <div class="sky" aria-hidden="true">
+      <div class="stars" id="stars"></div>
+      <div class="moon-glow"></div>
+      <svg class="moon" viewBox="0 0 120 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="moonFill" cx="38%" cy="34%" r="75%">
+            <stop offset="0" stop-color="#fffdf3"/><stop offset=".55" stop-color="#ffe6ad"/><stop offset="1" stop-color="#f4bd7e"/>
+          </radialGradient>
+        </defs>
+        <circle cx="60" cy="60" r="42" fill="url(#moonFill)"/>
+        <circle cx="46" cy="48" r="7" fill="#eab273" opacity=".32"/>
+        <circle cx="72" cy="70" r="10" fill="#eab273" opacity=".25"/>
+        <circle cx="74" cy="42" r="4" fill="#eab273" opacity=".28"/>
+      </svg>
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+    </div>
+
+    <svg class="scenery" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8a4a70"/><stop offset=".55" stop-color="#59315c"/><stop offset="1" stop-color="#3b2450"/>
+        </linearGradient>
+        <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3b355c"/><stop offset="1" stop-color="#252544"/>
+        </linearGradient>
+        <linearGradient id="groundGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2c5950"/><stop offset=".32" stop-color="#1b4541"/><stop offset=".7" stop-color="#123435"/><stop offset="1" stop-color="#0b2629"/>
+        </linearGradient>
+        <linearGradient id="lawnLight" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ffd28a" stop-opacity="0"/><stop offset=".45" stop-color="#ffc67a" stop-opacity=".26"/><stop offset="1" stop-color="#ffd28a" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f4c99a" stop-opacity=".25"/><stop offset=".4" stop-color="#f2c492" stop-opacity=".68"/><stop offset="1" stop-color="#e8ae7e" stop-opacity=".86"/>
+        </linearGradient>
+        <linearGradient id="treeTeal" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2f6a5d"/><stop offset=".55" stop-color="#1d4c48"/><stop offset="1" stop-color="#112f36"/>
+        </linearGradient>
+        <linearGradient id="treeWine" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3d4f58"/><stop offset="1" stop-color="#221f3f"/>
+        </linearGradient>
+        <radialGradient id="blossomGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0" stop-color="#ffc7cf" stop-opacity=".4"/><stop offset="1" stop-color="#ffc7cf" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="softBlur"><feGaussianBlur stdDeviation="18"/></filter>
+      </defs>
+
+      <!-- distant hills -->
+      <path d="M-40 612 C 120 520 250 540 380 590 C 500 500 660 462 810 548 C 950 496 1080 520 1195 566 C 1310 500 1410 520 1490 560 L1490 920 L-40 920 Z" fill="url(#hillFar)" opacity=".82"/>
+      <path d="M-40 660 C 150 590 300 620 480 656 C 670 590 850 610 1010 650 C 1160 606 1330 610 1490 654 L1490 920 L-40 920 Z" fill="url(#hillMid)" opacity=".9"/>
+      <!-- warm horizon mist -->
+      <ellipse cx="850" cy="610" rx="760" ry="120" fill="#ffb680" opacity=".18" filter="url(#softBlur)"/>
+
+      <!-- ground -->
+      <path d="M-40 684 C 210 644 430 668 650 676 C 890 642 1150 658 1490 694 L1490 940 L-40 940 Z" fill="url(#groundGrad)"/>
+      <path d="M-40 690 C 220 652 430 674 650 682 C 890 650 1140 664 1490 700 L1490 752 C 1160 716 920 708 680 730 C 430 720 200 706 -40 744 Z" fill="url(#lawnLight)" opacity=".8"/>
+
+      <!-- big left tree -->
+      <g class="bg-tree bg-tree-left">
+        <path d="M118 740 C 126 660 116 592 104 518 L 138 514 C 146 584 160 650 164 740 Z" fill="#2a1d30"/>
+        <path d="M126 590 C 104 560 84 548 52 534" stroke="#2a1d30" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <path d="M140 572 C 170 546 190 536 218 524" stroke="#2a1d30" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="60" cy="470" r="78" fill="url(#treeWine)"/>
+        <circle cx="150" cy="420" r="98" fill="url(#treeTeal)"/>
+        <circle cx="230" cy="488" r="70" fill="url(#treeWine)"/>
+        <circle cx="112" cy="520" r="72" fill="url(#treeTeal)"/>
+        <circle cx="26" cy="540" r="58" fill="url(#treeTeal)"/>
+        <circle cx="188" cy="368" r="54" fill="#357465" opacity=".55"/>
+        <circle cx="96" cy="382" r="46" fill="#3d7f70" opacity=".42"/>
+        <g class="blossoms" fill="#ffc2cd">
+          <circle cx="86" cy="420" r="7"/><circle cx="140" cy="365" r="6"/><circle cx="196" cy="422" r="7"/><circle cx="62" cy="482" r="6"/>
+          <circle cx="218" cy="478" r="5"/><circle cx="168" cy="500" r="6"/><circle cx="116" cy="462" r="5"/><circle cx="252" cy="448" r="5"/>
+        </g>
+        <g fill="#ffe3ad" opacity=".8">
+          <circle cx="178" cy="390" r="3"/><circle cx="70" cy="450" r="3"/><circle cx="130" cy="505" r="2.5"/><circle cx="232" cy="500" r="3"/>
+        </g>
+      </g>
+
+      <!-- big right tree -->
+      <g class="bg-tree bg-tree-right">
+        <path d="M1332 742 C 1326 650 1338 580 1352 506 L 1318 500 C 1304 580 1296 650 1294 742 Z" fill="#231d31"/>
+        <path d="M1330 566 C 1364 542 1392 534 1424 522" stroke="#231d31" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <path d="M1324 590 C 1292 564 1270 552 1244 542" stroke="#231d31" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <circle cx="1392" cy="464" r="82" fill="url(#treeWine)"/>
+        <circle cx="1316" cy="408" r="96" fill="url(#treeTeal)"/>
+        <circle cx="1238" cy="482" r="76" fill="url(#treeWine)"/>
+        <circle cx="1350" cy="514" r="72" fill="url(#treeTeal)"/>
+        <circle cx="1250" cy="404" r="48" fill="#357465" opacity=".5"/>
+        <circle cx="1284" cy="372" r="44" fill="#3d7f70" opacity=".38"/>
+        <g class="blossoms" fill="#ffc2cd">
+          <circle cx="1276" cy="420" r="7"/><circle cx="1338" cy="366" r="6"/><circle cx="1218" cy="470" r="6"/><circle cx="1382" cy="468" r="7"/>
+          <circle cx="1302" cy="506" r="5"/><circle cx="1244" cy="440" r="5"/><circle cx="1368" cy="420" r="5"/>
+        </g>
+        <g fill="#ffe3ad" opacity=".8">
+          <circle cx="1296" cy="392" r="3"/><circle cx="1366" cy="500" r="3"/><circle cx="1228" cy="500" r="3"/>
+        </g>
+      </g>
+
+      <!-- winding path to the house -->
+      <path d="M 356 688 C 430 696 498 714 550 744 C 612 780 664 838 704 912 L 960 912 C 880 834 780 778 664 736 C 580 706 468 686 392 678 Z" fill="url(#pathGrad)"/>
+      <g fill="#ffe2b8" opacity=".32">
+        <ellipse cx="558" cy="760" rx="28" ry="6"/><ellipse cx="632" cy="804" rx="38" ry="8"/><ellipse cx="694" cy="862" rx="46" ry="10"/>
+        <ellipse cx="500" cy="718" rx="18" ry="4"/>
+      </g>
+
+      <!-- mid garden bushes -->
+      <g fill="#16403e">
+        <ellipse cx="790" cy="696" rx="70" ry="28"/><ellipse cx="860" cy="704" rx="54" ry="22"/><ellipse cx="1040" cy="694" rx="66" ry="26"/>
+        <ellipse cx="1108" cy="704" rx="50" ry="20"/>
+      </g>
+      <g fill="#23574e">
+        <ellipse cx="798" cy="690" rx="40" ry="16"/><ellipse cx="1048" cy="688" rx="40" ry="15"/>
+      </g>
+
+      <!-- scattered meadow flowers -->
+      <g class="meadow-dots">
+        <circle cx="710" cy="724" r="3.5" fill="#ffd7de"/><circle cx="742" cy="736" r="2.5" fill="#ffe3ad"/><circle cx="766" cy="718" r="3" fill="#ffb3c4"/>
+        <circle cx="968" cy="712" r="3" fill="#ffe3ad"/><circle cx="1002" cy="726" r="3.5" fill="#ffd7de"/><circle cx="1132" cy="720" r="3" fill="#ffb3c4"/>
+        <circle cx="1160" cy="734" r="2.5" fill="#ffe3ad"/><circle cx="606" cy="716" r="3" fill="#ffd7de"/><circle cx="862" cy="722" r="3" fill="#ffe3ad"/>
+      </g>
+    </svg>
+
+    <!-- ============ MASTHEAD ============ -->
+    <header class="masthead">
+      <div class="masthead-ornament" aria-hidden="true">
+        <span class="orn-line"></span>
+        <svg viewBox="0 0 24 24"><path d="M12 1.5c.7 5.9 4.6 9.8 10.5 10.5-5.9.7-9.8 4.6-10.5 10.5C11.3 16.6 7.4 12.7 1.5 12 7.4 11.3 11.3 7.4 12 1.5Z" fill="currentColor"/></svg>
+        <span class="orn-line"></span>
+      </div>
+      <h1 class="masthead-title"><span>Saahasa</span> <em>House</em></h1>
+      <p class="masthead-sub">A little wish is waiting for you <span aria-hidden="true">✦</span></p>
+    </header>
+
+    <!-- ============ SAAHASA HOUSE ============ -->
+    <div class="house-wrap" aria-hidden="true">
+      <svg class="house-svg" viewBox="0 0 640 590" role="presentation">
+        <defs>
+          <linearGradient id="hWall" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fbebd2"/><stop offset=".55" stop-color="#f1d8b4"/><stop offset="1" stop-color="#ddb98f"/>
+          </linearGradient>
+          <linearGradient id="hWallShade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7a4a3e" stop-opacity="0"/><stop offset="1" stop-color="#6a3b3a" stop-opacity=".28"/>
+          </linearGradient>
+          <linearGradient id="hRoof" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b35770"/><stop offset=".48" stop-color="#8e3e58"/><stop offset="1" stop-color="#642a45"/>
+          </linearGradient>
+          <linearGradient id="hRoofLight" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffb0bd" stop-opacity=".55"/><stop offset=".5" stop-color="#ffb0bd" stop-opacity=".08"/><stop offset="1" stop-color="#ffb0bd" stop-opacity=".28"/>
+          </linearGradient>
+          <linearGradient id="hChimney" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#9a4e5d"/><stop offset=".55" stop-color="#7d394f"/><stop offset="1" stop-color="#5c2a3c"/>
+          </linearGradient>
+          <linearGradient id="hWindowGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff7c9"/><stop offset=".45" stop-color="#ffd477"/><stop offset="1" stop-color="#f3944f"/>
+          </linearGradient>
+          <linearGradient id="hDoor" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#2a6664"/><stop offset=".6" stop-color="#19484c"/><stop offset="1" stop-color="#102f38"/>
+          </linearGradient>
+          <linearGradient id="hStep" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#b79a92"/><stop offset="1" stop-color="#7e6467"/>
+          </linearGradient>
+          <linearGradient id="hBush" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2f695c"/><stop offset=".6" stop-color="#1b4746"/><stop offset="1" stop-color="#102f36"/>
+          </linearGradient>
+          <radialGradient id="hHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ffd88a" stop-opacity=".58"/><stop offset=".55" stop-color="#ffb45f" stop-opacity=".2"/><stop offset="1" stop-color="#ffb45f" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="hSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+          <filter id="hExtraSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+        </defs>
+
+        <!-- foundation shadow -->
+        <ellipse cx="326" cy="562" rx="262" ry="18" fill="#06181d" opacity=".5"/>
+
+        <!-- chimney + smoke -->
+        <g class="chimney">
+          <rect x="444" y="92" width="46" height="122" rx="3" fill="url(#hChimney)"/>
+          <path d="M444 116h46M444 144h46M444 172h46M444 198h46" stroke="#4e2236" stroke-width="2" opacity=".55"/>
+          <path d="M458 92v122M476 92v122" stroke="#4e2236" stroke-width="1.6" opacity=".35"/>
+          <rect x="434" y="84" width="66" height="14" rx="5" fill="#4e2638"/>
+          <rect x="438" y="82" width="58" height="7" rx="3.5" fill="#7c4354"/>
+        </g>
+        <g class="smoke" fill="#f8dfd2">
+          <circle class="smoke-puff sp1" cx="466" cy="74" r="11" opacity=".5"/>
+          <circle class="smoke-puff sp2" cx="478" cy="62" r="15" opacity=".38"/>
+          <circle class="smoke-puff sp3" cx="462" cy="48" r="19" opacity=".26"/>
+          <circle class="smoke-puff sp4" cx="488" cy="34" r="23" opacity=".16"/>
+        </g>
+
+        <!-- roof -->
+        <path d="M320 42 L596 270 L558 296 L320 98 L82 296 L44 270 Z" fill="url(#hRoof)"/>
+        <path d="M320 42 L320 98 L82 296 L44 270 Z" fill="url(#hRoofLight)" opacity=".55"/>
+        <path d="M320 98 L558 296 L596 270 Z" fill="#3a1730" opacity=".16"/>
+        <!-- roof tile lines -->
+        <g fill="none" stroke="#ffb7c4" stroke-linecap="round" opacity=".38">
+          <path d="M312 86 C 262 142 190 210 92 286" stroke-width="2.2"/>
+          <path d="M300 102 C 246 160 178 226 112 284" stroke-width="1.6"/>
+          <path d="M292 116 C 244 168 194 216 144 270" stroke-width="1.6"/>
+          <path d="M310 110 C 262 162 214 212 172 264" stroke-width="1.4" opacity=".7"/>
+          <path d="M326 88 C 380 144 456 214 558 288" stroke-width="2.2"/>
+          <path d="M334 102 C 392 160 462 228 534 288" stroke-width="1.6"/>
+          <path d="M344 116 C 394 168 448 218 498 270" stroke-width="1.6"/>
+          <path d="M332 110 C 380 160 426 210 468 262" stroke-width="1.4" opacity=".7"/>
+        </g>
+        <!-- roof eave scallops -->
+        <g fill="#c26a80" opacity=".8">
+          <circle cx="72" cy="286" r="6"/><circle cx="92" cy="280" r="6"/><circle cx="112" cy="274" r="6"/><circle cx="132" cy="268" r="6"/><circle cx="152" cy="262" r="6"/>
+          <circle cx="560" cy="286" r="6"/><circle cx="540" cy="280" r="6"/><circle cx="520" cy="274" r="6"/><circle cx="500" cy="268" r="6"/><circle cx="480" cy="262" r="6"/>
+        </g>
+        <path d="M44 270 L82 296 L92 288 L58 266 Z" fill="#54223c" opacity=".5"/>
+        <path d="M596 270 L558 296 L548 288 L582 266 Z" fill="#3a1730" opacity=".45"/>
+        <!-- little gold star finial at peak -->
+        <g transform="translate(320 44)">
+          <path d="M0 -22 C 1.5 -8 7 -2.5 21 0 C 7 2.5 1.5 8 0 22 C -1.5 8 -7 2.5 -21 0 C -7 -2.5 -1.5 -8 0 -22 Z" fill="#ffe2a4"/>
+          <circle r="3.5" fill="#fff7dd"/>
+        </g>
+
+        <!-- gable face -->
+        <path d="M320 98 L526 284 L114 284 Z" fill="url(#hWall)"/>
+        <path d="M320 98 L526 284 L114 284 Z" fill="url(#hWallShade)" opacity=".35"/>
+        <!-- attic round window -->
+        <g class="attic-window">
+          <circle cx="320" cy="202" r="58" fill="url(#hHalo)" opacity=".75"/>
+          <circle cx="320" cy="202" r="36" fill="#5a3830"/>
+          <circle cx="320" cy="202" r="29" fill="url(#hWindowGlow)"/>
+          <circle cx="320" cy="202" r="29" fill="none" stroke="#3c241f" stroke-width="3" opacity=".5"/>
+          <path d="M320 173v58M291 202h58" stroke="#5a3830" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="320" cy="202" r="35" fill="none" stroke="#f8dcae" stroke-width="2" opacity=".5"/>
+        </g>
+
+        <!-- main wall -->
+        <rect x="126" y="280" width="388" height="250" rx="6" fill="url(#hWall)"/>
+        <rect x="126" y="280" width="388" height="250" rx="6" fill="url(#hWallShade)"/>
+        <!-- plaster texture strokes -->
+        <g stroke="#b99576" stroke-width="1.4" opacity=".28" stroke-linecap="round" fill="none">
+          <path d="M150 310h28M404 302h24M466 334h22M154 434h18M464 462h20M280 496h46"/>
+          <path d="M396 394h14M188 392h10M150 470h22"/>
+        </g>
+
+        <!-- timber frame -->
+        <g fill="#5c3a2f">
+          <rect x="126" y="276" width="388" height="14" rx="3"/>
+          <rect x="126" y="278" width="17" height="252" rx="3"/>
+          <rect x="497" y="278" width="17" height="252" rx="3"/>
+          <rect x="126" y="514" width="388" height="16" rx="3"/>
+          <rect x="238" y="290" width="11" height="232" opacity=".9"/>
+          <rect x="398" y="290" width="11" height="232" opacity=".9"/>
+        </g>
+        <g fill="#7a5142" opacity=".65">
+          <rect x="130" y="280" width="5" height="246" rx="2.5"/>
+          <rect x="501" y="280" width="5" height="246" rx="2.5"/>
+          <rect x="128" y="279" width="384" height="4" rx="2"/>
+        </g>
+
+        <!-- hanging name plaque -->
+        <g class="plaque">
+          <path d="M278 240v9M390 240v9" stroke="#3a2228" stroke-width="3" stroke-linecap="round"/>
+          <rect x="252" y="247" width="164" height="34" rx="7" fill="#3a1f2b" stroke="#e9bf80" stroke-width="2"/>
+          <rect x="256" y="251" width="156" height="26" rx="4.5" fill="none" stroke="#e9bf80" stroke-width=".8" opacity=".55"/>
+          <text x="334" y="271" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="22" fill="#ffe7b6">Saahasa House</text>
+          <circle cx="259" cy="264" r="1.8" fill="#e9bf80"/><circle cx="409" cy="264" r="1.8" fill="#e9bf80"/>
+        </g>
+
+        <!-- window halos -->
+        <ellipse cx="222" cy="392" rx="94" ry="104" fill="url(#hHalo)"/>
+        <ellipse cx="342" cy="426" rx="88" ry="112" fill="url(#hHalo)" opacity=".9"/>
+        <ellipse cx="452" cy="414" rx="64" ry="84" fill="url(#hHalo)" opacity=".8"/>
+
+        <!-- left big window -->
+        <g class="house-window window-left">
+          <path d="M164 356 Q164 318 220 318 Q276 318 276 356 L276 448 L164 448 Z" fill="#5c3a2f"/>
+          <path d="M173 357 Q173 327 220 327 Q267 327 267 357 L267 439 L173 439 Z" fill="url(#hWindowGlow)"/>
+          <!-- curtains -->
+          <path d="M173 357 Q184 370 180 398 L173 410 Z" fill="#fff1cf" opacity=".8"/>
+          <path d="M267 357 Q256 370 260 398 L267 410 Z" fill="#fff1cf" opacity=".8"/>
+          <!-- shine -->
+          <path d="M188 421 L230 348 L244 350 L202 424 Z" fill="#fffbe8" opacity=".28"/>
+          <path d="M220 327v112M173 381h94" stroke="#5c3a2f" stroke-width="6" stroke-linecap="round"/>
+          <path d="M159 442h122v13h-122z" fill="#5c3a2f"/>
+          <rect x="159" y="442" width="122" height="13" rx="4" fill="#5c3a2f"/>
+          <!-- flower box -->
+          <rect x="160" y="454" width="120" height="24" rx="7" fill="#7b3b49"/>
+          <rect x="160" y="454" width="120" height="7" rx="3.5" fill="#a25564"/>
+          <g class="window-flowers">
+            <ellipse cx="172" cy="450" rx="14" ry="9" fill="#2c6a58"/><ellipse cx="200" cy="446" rx="16" ry="11" fill="#357966"/>
+            <ellipse cx="232" cy="446" rx="17" ry="11" fill="#2c6a58"/><ellipse cx="262" cy="450" rx="15" ry="9" fill="#357966"/>
+            <circle cx="180" cy="442" r="6" fill="#ff9db6"/><circle cx="206" cy="436" r="7" fill="#ffe3a8"/><circle cx="236" cy="438" r="6.5" fill="#ff9db6"/>
+            <circle cx="260" cy="442" r="6" fill="#ffe3a8"/><circle cx="194" cy="434" r="4" fill="#fff1dc"/><circle cx="248" cy="430" r="4" fill="#fff1dc"/>
+          </g>
+        </g>
+
+        <!-- right narrow window -->
+        <g class="house-window window-right">
+          <path d="M424 394 Q424 364 451 364 Q478 364 478 394 L478 456 L424 456 Z" fill="#5c3a2f"/>
+          <path d="M432 395 Q432 373 451 373 Q470 373 470 395 L470 448 L432 448 Z" fill="url(#hWindowGlow)"/>
+          <path d="M451 373v75M432 408h38" stroke="#5c3a2f" stroke-width="5" stroke-linecap="round"/>
+          <rect x="418" y="449" width="66" height="12" rx="4" fill="#5c3a2f"/>
+          <rect x="426" y="460" width="50" height="17" rx="6" fill="#7b3b49"/>
+          <g class="window-flowers">
+            <ellipse cx="440" cy="456" rx="12" ry="8" fill="#2c6a58"/><ellipse cx="464" cy="455" rx="13" ry="9" fill="#357966"/>
+            <circle cx="440" cy="448" r="5" fill="#ff9db6"/><circle cx="462" cy="446" r="5.5" fill="#ffe3a8"/><circle cx="452" cy="444" r="4" fill="#fff1dc"/>
+          </g>
+        </g>
+
+        <!-- front door -->
+        <g class="front-door">
+          <path d="M282 516 L282 372 Q282 342 334 342 Q386 342 386 372 L386 516 Z" fill="#5c3a2f"/>
+          <path d="M290 516 L290 374 Q290 350 334 350 Q378 350 378 374 L378 516 Z" fill="url(#hDoor)"/>
+          <!-- arched glow window in door -->
+          <path d="M319 388 Q319 366 334 366 Q349 366 349 388 L349 408 L319 408 Z" fill="url(#hWindowGlow)" stroke="#0f2a32" stroke-width="3"/>
+          <path d="M334 366v42M319 390h30" stroke="#5c3a2f" stroke-width="3"/>
+          <!-- panels -->
+          <rect x="304" y="422" width="24" height="34" rx="4" fill="none" stroke="#0e2a31" stroke-width="3" opacity=".8"/>
+          <rect x="340" y="422" width="24" height="34" rx="4" fill="none" stroke="#0e2a31" stroke-width="3" opacity=".8"/>
+          <rect x="304" y="466" width="24" height="38" rx="4" fill="none" stroke="#0e2a31" stroke-width="3" opacity=".8"/>
+          <rect x="340" y="466" width="24" height="38" rx="4" fill="none" stroke="#0e2a31" stroke-width="3" opacity=".8"/>
+          <circle cx="365" cy="438" r="4.5" fill="#f4cc85"/><circle cx="364" cy="437" r="1.5" fill="#fff6d8"/>
+          <!-- stone steps -->
+          <rect x="270" y="512" width="128" height="14" rx="5" fill="url(#hStep)"/>
+          <rect x="256" y="525" width="156" height="13" rx="6" fill="#6b565f"/>
+          <path d="M270 518h128" stroke="#e6c9b8" stroke-width="1.5" opacity=".45"/>
+        </g>
+
+        <!-- wall lantern by the door -->
+        <g class="wall-lantern">
+          <circle cx="413" cy="394" r="34" fill="url(#hHalo)"/>
+          <path d="M398 380h26v10h-26z" fill="#3a2228"/>
+          <path d="M405 380c0-12 12-12 12-12s12 0 12 12" fill="none" stroke="#3a2228" stroke-width="3.5"/>
+          <rect x="399" y="388" width="24" height="30" rx="4" fill="#ffd782" stroke="#3a2228" stroke-width="3"/>
+          <path d="M411 388v30" stroke="#3a2228" stroke-width="2"/>
+          <rect x="396" y="416" width="30" height="5" rx="2.5" fill="#3a2228"/>
+        </g>
+
+        <!-- climbing roses on wall edges -->
+        <g class="climbers" fill="none" stroke-linecap="round">
+          <path d="M148 512 C 138 470 158 442 146 408 C 138 386 152 366 142 342" stroke="#2d5c4e" stroke-width="5"/>
+          <path d="M180 514 C 158 478 174 446 156 420" stroke="#356c5b" stroke-width="3.5"/>
+          <path d="M490 512 C 502 474 484 442 496 408 C 504 384 492 360 498 338" stroke="#2d5c4e" stroke-width="5"/>
+          <path d="M466 514 C 486 482 468 452 486 426" stroke="#356c5b" stroke-width="3.5"/>
+        </g>
+        <g class="climber-leaves" fill="#3a7763">
+          <ellipse cx="140" cy="460" rx="15" ry="8" transform="rotate(-28 140 460)"/><ellipse cx="160" cy="430" rx="14" ry="8" transform="rotate(26 160 430)"/>
+          <ellipse cx="144" cy="396" rx="14" ry="8" transform="rotate(-30 144 396)"/><ellipse cx="154" cy="364" rx="13" ry="7" transform="rotate(20 154 364)"/>
+          <ellipse cx="166" cy="470" rx="13" ry="7" transform="rotate(22 166 470)"/>
+          <ellipse cx="498" cy="462" rx="15" ry="8" transform="rotate(28 498 462)"/><ellipse cx="480" cy="430" rx="14" ry="8" transform="rotate(-24 480 430)"/>
+          <ellipse cx="498" cy="394" rx="14" ry="8" transform="rotate(28 498 394)"/><ellipse cx="488" cy="360" rx="13" ry="7" transform="rotate(-18 488 360)"/>
+          <ellipse cx="476" cy="472" rx="13" ry="7" transform="rotate(-22 476 472)"/>
+        </g>
+        <g class="climber-roses">
+          <g transform="translate(144 444)"><circle r="10" fill="#ff9ab5"/><circle cx="-3" cy="-3" r="5" fill="#ffc2d2"/><circle r="2.5" fill="#e86287"/></g>
+          <g transform="translate(150 380)"><circle r="9" fill="#ffe2a6"/><circle cx="-2" cy="-2" r="4.5" fill="#fff3d5"/><circle r="2" fill="#e8b562"/></g>
+          <g transform="translate(154 344)"><circle r="8" fill="#ff9ab5"/><circle cx="-2" cy="-2" r="4" fill="#ffc2d2"/><circle r="2" fill="#e86287"/></g>
+          <g transform="translate(494 446)"><circle r="10" fill="#ff9ab5"/><circle cx="-3" cy="-3" r="5" fill="#ffc2d2"/><circle r="2.5" fill="#e86287"/></g>
+          <g transform="translate(490 374)"><circle r="9" fill="#ffe2a6"/><circle cx="-2" cy="-2" r="4.5" fill="#fff3d5"/><circle r="2" fill="#e8b562"/></g>
+          <g transform="translate(494 340)"><circle r="8" fill="#ff9ab5"/><circle cx="-2" cy="-2" r="4" fill="#ffc2d2"/><circle r="2" fill="#e86287"/></g>
+        </g>
+
+        <!-- foundation bushes -->
+        <g class="house-bushes">
+          <ellipse cx="130" cy="544" rx="82" ry="40" fill="url(#hBush)"/>
+          <ellipse cx="74" cy="552" rx="60" ry="34" fill="#173d3f"/>
+          <ellipse cx="204" cy="552" rx="62" ry="30" fill="#1b4545"/>
+          <ellipse cx="512" cy="548" rx="86" ry="40" fill="url(#hBush)"/>
+          <ellipse cx="568" cy="556" rx="58" ry="32" fill="#173d3f"/>
+          <ellipse cx="446" cy="556" rx="58" ry="28" fill="#1b4545"/>
+          <g fill="#ffa9bd">
+            <circle cx="100" cy="528" r="6"/><circle cx="128" cy="514" r="5"/><circle cx="156" cy="536" r="5.5"/><circle cx="80" cy="552" r="4.5"/>
+            <circle cx="526" cy="526" r="6"/><circle cx="556" cy="514" r="5"/><circle cx="578" cy="544" r="5"/><circle cx="500" cy="544" r="4.5"/>
+          </g>
+          <g fill="#ffe2a6">
+            <circle cx="116" cy="542" r="4"/><circle cx="172" cy="522" r="4"/><circle cx="542" cy="540" r="4"/><circle cx="584" cy="528" r="3.5"/><circle cx="470" cy="546" r="3.5"/>
+          </g>
+          <g fill="#fff3dc">
+            <circle cx="142" cy="548" r="3"/><circle cx="92" cy="522" r="3"/><circle cx="562" cy="530" r="3"/><circle cx="514" cy="554" r="3"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <!-- ============ FOREGROUND GARDEN ============ -->
+    <svg class="garden-front" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="fgLeaf" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3a7a68"/><stop offset="1" stop-color="#12383b"/>
+        </linearGradient>
+        <linearGradient id="fgLeafDark" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#24584f"/><stop offset="1" stop-color="#0c2a2e"/>
+        </linearGradient>
+        <linearGradient id="fgPink" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd0db"/><stop offset="1" stop-color="#ec7f9f"/>
+        </linearGradient>
+        <linearGradient id="fgCream" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff5df"/><stop offset="1" stop-color="#f3c47e"/>
+        </linearGradient>
+      </defs>
+
+      <!-- left corner garden -->
+      <g class="fg-cluster fg-left">
+        <path d="M-20 910 C 30 830 60 790 96 748 C 112 800 132 848 170 910 Z" fill="url(#fgLeafDark)"/>
+        <path d="M20 910 C 70 842 130 800 190 772 C 186 826 210 872 250 910 Z" fill="url(#fgLeaf)"/>
+        <path d="M-10 910 C 10 850 40 812 80 790 C 66 842 70 880 88 910 Z" fill="#1b4c47"/>
+        <path d="M150 910 C 190 856 250 834 310 842 C 286 876 286 894 292 910 Z" fill="url(#fgLeafDark)"/>
+        <!-- tall stems -->
+        <g fill="none" stroke="#2d6658" stroke-width="5" stroke-linecap="round">
+          <path d="M96 742 C 92 800 80 856 62 906"/><path d="M158 772 C 154 822 142 868 128 906"/><path d="M228 840 C 222 866 214 890 206 906"/>
+        </g>
+        <!-- pink tulips -->
+        <g transform="translate(94 744) rotate(-8)">
+          <path d="M0 0 C -22 -20 -20 -48 0 -46 C 3 -58 22 -58 24 -46 C 36 -42 28 -12 0 0 Z" fill="url(#fgPink)"/>
+          <path d="M2 -42 C 6 -28 6 -14 0 0 C -8 -14 -8 -28 2 -42 Z" fill="#ffdbe4" opacity=".7"/>
+        </g>
+        <g transform="translate(158 770) rotate(7)">
+          <path d="M0 0 C -20 -18 -18 -44 0 -42 C 3 -53 20 -53 22 -42 C 32 -38 26 -12 0 0 Z" fill="#ffe2aa"/>
+          <path d="M2 -38 C 6 -26 6 -12 0 0 C -7 -13 -7 -26 2 -38 Z" fill="#fff4d8" opacity=".8"/>
+        </g>
+        <g transform="translate(48 790) scale(.8) rotate(-14)">
+          <path d="M0 0 C -20 -18 -18 -44 0 -42 C 3 -53 20 -53 22 -42 C 32 -38 26 -12 0 0 Z" fill="#ffb1c4"/>
+        </g>
+        <!-- daisies -->
+        <g transform="translate(226 838)">
+          <g fill="#fff5e2"><ellipse rx="7" ry="15" transform="rotate(0) translate(0 -13)"/><ellipse rx="7" ry="15" transform="rotate(60) translate(0 -13)"/><ellipse rx="7" ry="15" transform="rotate(120) translate(0 -13)"/><ellipse rx="7" ry="15" transform="rotate(180) translate(0 -13)"/><ellipse rx="7" ry="15" transform="rotate(240) translate(0 -13)"/><ellipse rx="7" ry="15" transform="rotate(300) translate(0 -13)"/></g>
+          <circle r="9" fill="#f2bf65"/>
+        </g>
+        <g transform="translate(286 872) scale(.72)">
+          <g fill="#ffd8e2"><ellipse rx="8" ry="16" transform="rotate(0) translate(0 -13)"/><ellipse rx="8" ry="16" transform="rotate(72) translate(0 -13)"/><ellipse rx="8" ry="16" transform="rotate(144) translate(0 -13)"/><ellipse rx="8" ry="16" transform="rotate(216) translate(0 -13)"/><ellipse rx="8" ry="16" transform="rotate(288) translate(0 -13)"/></g>
+          <circle r="8" fill="#f5cf88"/>
+        </g>
+        <g fill="#ffd9e2"><circle cx="112" cy="878" r="5"/><circle cx="138" cy="866" r="4"/><circle cx="36" cy="862" r="4"/><circle cx="176" cy="888" r="5"/></g>
+        <g fill="#ffe4af"><circle cx="72" cy="884" r="3.5"/><circle cx="252" cy="896" r="4"/><circle cx="198" cy="856" r="3.5"/></g>
+      </g>
+
+      <!-- right corner garden -->
+      <g class="fg-cluster fg-right">
+        <path d="M1460 910 C 1410 832 1378 792 1344 752 C 1328 804 1306 852 1270 910 Z" fill="url(#fgLeafDark)"/>
+        <path d="M1420 910 C 1370 842 1310 802 1250 776 C 1254 830 1230 874 1190 910 Z" fill="url(#fgLeaf)"/>
+        <path d="M1450 910 C 1432 852 1402 814 1362 792 C 1376 844 1370 882 1352 910 Z" fill="#1b4c47"/>
+        <path d="M1290 910 C 1250 860 1190 838 1128 848 C 1154 880 1152 896 1146 910 Z" fill="url(#fgLeafDark)"/>
+        <g fill="none" stroke="#2d6658" stroke-width="5" stroke-linecap="round">
+          <path d="M1342 744 C 1346 800 1358 856 1376 906"/><path d="M1280 774 C 1284 824 1296 868 1310 906"/><path d="M1210 844 C 1216 868 1224 890 1232 906"/>
+        </g>
+        <g transform="translate(1342 748) rotate(8)">
+          <path d="M0 0 C -22 -20 -20 -48 0 -46 C 3 -58 22 -58 24 -46 C 36 -42 28 -12 0 0 Z" fill="url(#fgPink)"/>
+          <path d="M2 -42 C 6 -28 6 -14 0 0 C -8 -14 -8 -28 2 -42 Z" fill="#ffdbe4" opacity=".7"/>
+        </g>
+        <g transform="translate(1280 772) rotate(-7)">
+          <path d="M0 0 C -20 -18 -18 -44 0 -42 C 3 -53 20 -53 22 -42 C 32 -38 26 -12 0 0 Z" fill="#ffe2aa"/>
+          <path d="M2 -38 C 6 -26 6 -12 0 0 C -7 -13 -7 -26 2 -38 Z" fill="#fff4d8" opacity=".8"/>
+        </g>
+        <g transform="translate(1392 792) scale(.8) rotate(14)">
+          <path d="M0 0 C -20 -18 -18 -44 0 -42 C 3 -53 20 -53 22 -42 C 32 -38 26 -12 0 0 Z" fill="#ffb1c4"/>
+        </g>
+        <g transform="translate(1210 840)">
+          <g fill="#fff5e2"><ellipse rx="7" ry="15" transform="rotate(0) translate(0 -13)"/><ellipse rx="7" ry="15" transform="rotate(60) translate(0 -13)"/><ellipse rx="7" ry="15" transform="rotate(120) translate(0 -13)"/><ellipse rx="7" ry="15" transform="rotate(180) translate(0 -13)"/><ellipse rx="7" ry="15" transform="rotate(240) translate(0 -13)"/><ellipse rx="7" ry="15" transform="rotate(300) translate(0 -13)"/></g>
+          <circle r="9" fill="#f2bf65"/>
+        </g>
+        <g transform="translate(1150 872) scale(.72)">
+          <g fill="#ffd8e2"><ellipse rx="8" ry="16" transform="rotate(0) translate(0 -13)"/><ellipse rx="8" ry="16" transform="rotate(72) translate(0 -13)"/><ellipse rx="8" ry="16" transform="rotate(144) translate(0 -13)"/><ellipse rx="8" ry="16" transform="rotate(216) translate(0 -13)"/><ellipse rx="8" ry="16" transform="rotate(288) translate(0 -13)"/></g>
+          <circle r="8" fill="#f5cf88"/>
+        </g>
+        <g fill="#ffd9e2"><circle cx="1328" cy="880" r="5"/><circle cx="1302" cy="868" r="4"/><circle cx="1404" cy="864" r="4"/><circle cx="1264" cy="890" r="5"/></g>
+        <g fill="#ffe4af"><circle cx="1368" cy="886" r="3.5"/><circle cx="1188" cy="896" r="4"/><circle cx="1242" cy="858" r="3.5"/></g>
+      </g>
+    </svg>
+    <!-- ============ LETTERBOX + SLEEPING CAT ============ -->
+    <div class="mailbox-zone" id="mailboxZone">
+      <div class="mailbox-halo" aria-hidden="true"></div>
+      <div class="mailbox-sparks" id="mailboxSparks" aria-hidden="true"></div>
+
+      <button class="letterbox-btn" id="letterboxBtn" type="button" aria-label="Open the letterbox" aria-expanded="false" aria-controls="envelopeBtn">
+        <svg class="mailbox-svg" viewBox="0 0 300 440" role="presentation">
+          <defs>
+            <linearGradient id="mBox" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c94d6c"/><stop offset=".42" stop-color="#a43455"/><stop offset="1" stop-color="#721f3e"/>
+            </linearGradient>
+            <linearGradient id="mBoxLight" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffd0d8" stop-opacity=".5"/><stop offset="1" stop-color="#ffd0d8" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="mPost" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#2c5b59"/><stop offset=".5" stop-color="#1d4547"/><stop offset="1" stop-color="#12303a"/>
+            </linearGradient>
+            <linearGradient id="mGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffeab6"/><stop offset="1" stop-color="#d79c50"/>
+            </linearGradient>
+            <linearGradient id="mCat" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffebcd"/><stop offset=".65" stop-color="#f8d2a2"/><stop offset="1" stop-color="#eebc86"/>
+            </linearGradient>
+            <radialGradient id="mCavityGlow" cx="50%" cy="55%" r="58%">
+              <stop offset="0" stop-color="#ffe1a0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffb25e" stop-opacity=".5"/><stop offset="1" stop-color="#ff9b56" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="mBlur"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+
+          <!-- shadow + grass base -->
+          <ellipse cx="150" cy="424" rx="94" ry="12" fill="#041419" opacity=".55" filter="url(#mBlur)"/>
+          <g class="m-grass">
+            <path d="M96 424 C 94 406 86 396 78 390 C 94 394 102 404 106 418 C 106 402 110 390 118 382 C 118 398 116 410 118 422 Z" fill="#2d6a5a"/>
+            <path d="M204 424 C 206 406 214 396 222 390 C 206 394 198 404 194 418 C 194 402 190 390 182 382 C 182 398 184 410 182 422 Z" fill="#24584f"/>
+            <path d="M72 424 C 64 416 56 414 48 414 C 60 408 72 410 84 420 Z" fill="#1d4a45"/>
+            <path d="M228 424 C 236 416 244 414 252 414 C 240 408 228 410 216 420 Z" fill="#1d4a45"/>
+            <circle cx="82" cy="414" r="5" fill="#ff9fba"/><circle cx="80" cy="412" r="2.4" fill="#ffd2dc"/><circle cx="216" cy="416" r="5" fill="#ffe0a2"/><circle cx="214" cy="414" r="2.2" fill="#fff2cf"/>
+            <circle cx="222" cy="408" r="3.4" fill="#ff9fba"/><circle cx="100" cy="426" r="3" fill="#ffe0a2"/>
+          </g>
+
+          <!-- wooden/teal post -->
+          <rect x="132" y="292" width="36" height="124" rx="6" fill="url(#mPost)"/>
+          <path d="M141 300v102M150 302v100M159 300v102" stroke="#3f7770" stroke-width="2" opacity=".45" stroke-linecap="round"/>
+          <rect x="130" y="292" width="40" height="12" rx="5" fill="url(#mGold)"/>
+          <rect x="128" y="382" width="44" height="9" rx="4.5" fill="url(#mGold)"/>
+          <rect x="120" y="410" width="60" height="14" rx="6" fill="#15363a"/>
+
+          <!-- mailbox body -->
+          <path d="M48 294 L 48 156 Q 48 114 90 114 L 210 114 Q 252 114 252 156 L 252 294 Z" fill="url(#mBox)"/>
+          <path d="M48 294 L 48 156 Q 48 114 90 114 L 210 114 Q 252 114 252 156 L 252 294 Z" fill="url(#mBoxLight)"/>
+          <path d="M56 286 L 56 160 Q 56 126 90 124 L 122 124" fill="none" stroke="#ffd0d8" stroke-width="4" opacity=".35" stroke-linecap="round"/>
+          <path d="M232 130 Q 246 140 246 162 L 246 280" fill="none" stroke="#4d1129" stroke-width="6" opacity=".28" stroke-linecap="round"/>
+          <!-- gold pinstripe border -->
+          <rect x="61" y="127" width="178" height="158" rx="22" fill="none" stroke="#f2c987" stroke-width="2.4" opacity=".9"/>
+          <rect x="66" y="132" width="168" height="148" rx="18" fill="none" stroke="#f2c987" stroke-width=".9" opacity=".5"/>
+          <!-- bottom rim -->
+          <rect x="42" y="286" width="216" height="17" rx="8.5" fill="#6a1b38"/>
+          <rect x="48" y="289" width="204" height="4" rx="2" fill="#f0c57e" opacity=".65"/>
+
+          <!-- cavity interior (revealed when the door opens) -->
+          <g class="mailbox-cavity">
+            <rect x="68" y="137" width="164" height="143" rx="17" fill="#31101f"/>
+            <rect x="68" y="137" width="164" height="143" rx="17" fill="url(#mCavityGlow)" opacity=".85"/>
+            <!-- little letters waiting inside -->
+            <g transform="translate(102 236) rotate(-8)">
+              <rect width="48" height="32" rx="4" fill="#ffe9cf"/><path d="M2 3 L24 18 L46 3" fill="none" stroke="#d8a57f" stroke-width="1.8"/><circle cx="24" cy="17" r="4" fill="#e96a92"/>
+            </g>
+            <g transform="translate(142 242) rotate(6)">
+              <rect width="52" height="34" rx="4" fill="#fff2dd"/><path d="M2 3 L26 19 L50 3" fill="none" stroke="#d8a57f" stroke-width="1.8"/><circle cx="26" cy="18" r="4.2" fill="#e96a92"/>
+            </g>
+            <g class="cavity-sparkles" fill="#ffe6ad">
+              <path d="M100 168 l2.5 6 6 2.5 -6 2.5 -2.5 6 -2.5 -6 -6 -2.5 6 -2.5z"/>
+              <path d="M196 180 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" opacity=".8"/>
+              <circle cx="190" cy="162" r="2.2" opacity=".8"/><circle cx="112" cy="198" r="1.8" opacity=".7"/>
+            </g>
+          </g>
+          <!-- hinges -->
+          <rect x="61" y="160" width="11" height="18" rx="4" fill="url(#mGold)"/>
+          <rect x="61" y="242" width="11" height="18" rx="4" fill="url(#mGold)"/>
+
+          <!-- sleeping cat -->
+          <g class="cat">
+            <ellipse cx="158" cy="124" rx="62" ry="7" fill="#3d0e21" opacity=".5"/>
+            <g class="cat-body">
+              <ellipse cx="164" cy="94" rx="62" ry="35" fill="url(#mCat)"/>
+              <path d="M150 61 C 190 54 222 72 224 98 C 206 82 176 74 144 78 Z" fill="#e6a56c" opacity=".7"/>
+              <g fill="none" stroke="#cf8954" stroke-width="3.6" stroke-linecap="round" opacity=".62">
+                <path d="M168 70 C 172 80 178 86 186 90"/>
+                <path d="M188 68 C 194 78 200 84 208 88"/>
+                <path d="M146 74 C 150 82 154 88 160 92"/>
+              </g>
+              <!-- tucked paws -->
+              <ellipse cx="136" cy="117" rx="14" ry="8.5" fill="#fff0d8"/>
+              <path d="M130 118v4M137 118v4" stroke="#cf9a6c" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="155" cy="121" rx="14" ry="8" fill="#fbe3c3"/>
+              <path d="M150 122v4M157 122v4" stroke="#cf9a6c" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <!-- tail curled around -->
+            <g class="cat-tail">
+              <path d="M210 93 C 235 101 232 126 198 125 C 177 124 158 121 140 127" fill="none" stroke="#f6cb99" stroke-width="12.5" stroke-linecap="round"/>
+              <path d="M220 108 C 217 114 213 117 207 119 M199 121 C 194 122 190 122 185 122" fill="none" stroke="#d6905b" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+              <path d="M146 125 C 142 125 139 126 136 128" fill="none" stroke="#fff0d8" stroke-width="9" stroke-linecap="round" opacity=".6"/>
+            </g>
+            <!-- head -->
+            <g class="cat-head">
+              <g class="cat-ear cat-ear-left">
+                <path d="M92 90 L 95 61 L 117 78 Z" fill="#f9d6a8"/>
+                <path d="M97 83 L 99 69 L 111 79 Z" fill="#eea5a0"/>
+              </g>
+              <g class="cat-ear cat-ear-right">
+                <path d="M117 78 L 138 60 L 140 90 Z" fill="#f9d6a8"/>
+                <path d="M124 79 L 135 68 L 136 84 Z" fill="#eea5a0"/>
+              </g>
+              <ellipse cx="115" cy="98" rx="34" ry="29" fill="url(#mCat)"/>
+              <path d="M84 89 C 92 79 105 80 108 91 C 100 93 91 96 87 103 Z" fill="#e6a56c" opacity=".55"/>
+              <!-- forehead stripes -->
+              <g fill="none" stroke="#cd8853" stroke-width="2.8" stroke-linecap="round" opacity=".7">
+                <path d="M109 77 C 110 82 111 85 112 88"/><path d="M116 75 C 116 80 116 84 115 88"/><path d="M123 78 C 122 82 120 85 119 88"/>
+              </g>
+              <!-- closed sleepy eyes -->
+              <g fill="none" stroke="#6d4330" stroke-width="2.7" stroke-linecap="round">
+                <path d="M98 98 Q 104 104 110 98"/><path d="M118 98 Q 124 104 130 98"/>
+                <path d="M100 101 l -2 2 M128 101 l 2 2" stroke-width="1.6" opacity=".7"/>
+              </g>
+              <!-- nose + mouth -->
+              <path d="M112 105 Q 114.5 104 117 105 Q 116 108 114.5 109 Q 113 108 112 105 Z" fill="#d77e84"/>
+              <path d="M114.5 109 Q 111 113 107 110 M114.5 109 Q 118 113 122 110" fill="none" stroke="#7c4a36" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- whiskers -->
+              <g fill="none" stroke="#fff7ea" stroke-width="1.4" stroke-linecap="round" opacity=".85">
+                <path d="M94 105 L 76 101 M94 109 L 77 111 M136 105 L 154 101 M136 109 L 153 112"/>
+              </g>
+              <ellipse cx="97" cy="109" rx="6" ry="3.6" fill="#ee9a96" opacity=".35"/>
+              <ellipse cx="132" cy="109" rx="6" ry="3.6" fill="#ee9a96" opacity=".35"/>
+            </g>
+            <!-- sleepy zzz -->
+            <g class="cat-zzz" fill="#ffe8b5" font-family="'Montserrat',sans-serif" font-weight="700">
+              <text class="zz z1" x="204" y="57" font-size="13">z</text>
+              <text class="zz z2" x="219" y="42" font-size="17">z</text>
+              <text class="zz z3" x="237" y="26" font-size="21">z</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- hinged door overlay -->
+        <span class="mailbox-door" aria-hidden="true">
+          <svg viewBox="0 0 164 144" role="presentation">
+            <defs>
+              <linearGradient id="mDoor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d35b78"/><stop offset=".5" stop-color="#ae3a5b"/><stop offset="1" stop-color="#8a2748"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="162" height="142" rx="17" fill="url(#mDoor)" stroke="#641830" stroke-width="2"/>
+            <rect x="7" y="7" width="150" height="130" rx="13" fill="none" stroke="#f7d79b" stroke-width="2.2" opacity=".95"/>
+            <rect x="12" y="12" width="140" height="120" rx="10" fill="none" stroke="#f7d79b" stroke-width=".8" opacity=".45"/>
+            <path d="M18 20 Q 24 12 36 12 L 68 12" fill="none" stroke="#ffd7df" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+            <!-- brass slot -->
+            <rect x="28" y="24" width="108" height="23" rx="11.5" fill="#3b1222" stroke="#ecbe76" stroke-width="3"/>
+            <rect x="35" y="31" width="94" height="7" rx="3.5" fill="#1b0813"/>
+            <path d="M40 34.5 H 124" stroke="#f6d491" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+            <!-- LETTERS -->
+            <text x="82" y="67" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="700" font-size="11" letter-spacing="2.6" fill="#ffe4b0">LETTERS</text>
+            <path d="M33 64 h 9 M122 64 h 9" stroke="#f5cf92" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+            <!-- heart emblem -->
+            <circle cx="82" cy="98" r="23" fill="none" stroke="#f5cf92" stroke-width="1.6" opacity=".55"/>
+            <path d="M82 110 C 74 104 67 98 67 91 C 67 85 76 82 82 89 C 88 82 97 85 97 91 C 97 98 90 104 82 110 Z" fill="#f8d59c" opacity=".92"/>
+            <!-- knob -->
+            <circle cx="148" cy="90" r="7" fill="#f3c87f" stroke="#8c542c" stroke-width="2"/>
+            <circle cx="146" cy="88" r="2" fill="#fff3d1"/>
+          </svg>
+        </span>
+      </button>
+
+      <!-- letter that rises out of the mailbox -->
+      <button class="envelope-btn" id="envelopeBtn" type="button" hidden aria-label="Open the letter from your biggest admirer, with love">
+        <svg class="envelope-svg" viewBox="0 0 320 208" role="presentation">
+          <defs>
+            <linearGradient id="envPaper" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fffaf1"/><stop offset=".55" stop-color="#fceade"/><stop offset="1" stop-color="#f6d5ca"/>
+            </linearGradient>
+            <linearGradient id="envFlap" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f8e1d6"/>
+            </linearGradient>
+            <linearGradient id="envWax" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ff9ab8"/><stop offset=".5" stop-color="#ea6b92"/><stop offset="1" stop-color="#c74671"/>
+            </linearGradient>
+            <filter id="envSealShadow" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#8b3150" flood-opacity=".35"/>
+            </filter>
+          </defs>
+          <rect x="7" y="15" width="306" height="185" rx="15" fill="url(#envPaper)" stroke="#e8c7ad" stroke-width="1.6"/>
+          <path d="M10 190 L 116 104 M310 190 L 204 104" fill="none" stroke="#e8c7b2" stroke-width="1.8" opacity=".65"/>
+          <path d="M8 24 Q 8 16 17 16 L 303 16 Q 312 16 312 24 L 173 124 Q 160 134 147 124 Z" fill="url(#envFlap)" stroke="#e5c2aa" stroke-width="1.8"/>
+          <path d="M20 24 L 160 119 L 300 24" fill="none" stroke="#f4ded0" stroke-width="1.4" opacity=".8"/>
+          <!-- pink heart wax seal -->
+          <g filter="url(#envSealShadow)" transform="translate(160 121)">
+            <path d="M0 -27 C 8 -34 24 -34 28 -22 C 38 -18 40 -3 32 6 C 34 18 22 29 10 28 C 2 36 -10 34 -15 27 C -28 26 -36 14 -32 3 C -40 -8 -34 -22 -22 -24 C -18 -34 -6 -34 0 -27 Z" fill="url(#envWax)"/>
+            <circle cx="0" cy="0" r="20" fill="none" stroke="#ffc5d6" stroke-width="1.6" opacity=".55"/>
+            <path d="M0 15 C -9 8 -17 1 -17 -7 C -17 -15 -6 -17 0 -10 C 6 -17 17 -15 17 -7 C 17 1 9 8 0 15 Z" fill="#ffd3df"/>
+            <path d="M0 12 C -7 6 -13 1 -13 -6 C -13 -11 -6 -13 0 -7 C 6 -13 13 -11 13 -6 C 13 1 7 6 0 12 Z" fill="#e0537f"/>
+            <path d="M-14 -18 Q -19 -11 -15 -4" fill="none" stroke="#ffe0e8" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+            <circle cx="14" cy="-14" r="2.2" fill="#ffd7e2" opacity=".8"/>
+          </g>
+          <!-- sender note -->
+          <text x="160" y="169" text-anchor="middle" font-family="'Allura',cursive" font-size="33" fill="#702743">from your biggest admirer,</text>
+          <text x="160" y="190" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="700" font-size="10.5" letter-spacing="3.2" fill="#9b5266">WITH LOVE</text>
+          <path d="M99 184 l -4 3 l 4 3 M221 184 l 4 3 l -4 3" fill="none" stroke="#d68da0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M61 185 c -4 -4 -9 -2 -8 2 c 1 3 5 5 8 7 c 3 -2 7 -4 8 -7 c 1 -4 -4 -6 -8 -2 z" fill="#ea6b92" opacity=".85"/>
+          <path d="M259 185 c -4 -4 -9 -2 -8 2 c 1 3 5 5 8 7 c 3 -2 7 -4 8 -7 c 1 -4 -4 -6 -8 -2 z" fill="#ea6b92" opacity=".85"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ============ ACTION DOCK ============ -->
+    <button class="action-dock" id="actionDock" type="button">
+      <span class="dock-pulse" aria-hidden="true"></span>
+      <span class="dock-text" id="dockText">Tap the letterbox</span>
+      <span class="dock-arrow" aria-hidden="true">→</span>
+    </button>
+
+    <div class="fireflies" id="fireflies" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </main>
+
+  <!-- ============ WISH OVERLAY ============ -->
+  <div class="wish-overlay" id="wishOverlay" role="dialog" aria-modal="true" aria-label="A birthday letter for Sassu" aria-hidden="true" hidden>
+    <div class="overlay-backdrop" id="overlayBackdrop"></div>
+    <div class="overlay-glow" aria-hidden="true"></div>
+    <div class="overlay-sparkles" id="overlaySparkles" aria-hidden="true"></div>
+
+    <div class="overlay-topbar">
+      <span class="overlay-brand"><span class="brand-star" aria-hidden="true">✦</span> Saahasa House</span>
+      <button class="overlay-close" id="overlayClose" type="button" aria-label="Close and go back to the garden">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Back to the garden</span>
+      </button>
+    </div>
+
+    <div class="overlay-stage" id="overlayStage">
+      <!-- big envelope that opens first -->
+      <div class="opening-scene" id="openingScene" aria-hidden="true">
+        <div class="open-envelope" id="openEnvelope">
+          <div class="oe-back"></div>
+          <div class="oe-card-peek">
+            <span class="oe-peek-heart">♥</span>
+            <span class="oe-peek-text">for you</span>
+          </div>
+          <div class="oe-front">
+            <span class="oe-address">to my dearest <em>Sassu</em></span>
+          </div>
+          <div class="oe-flap"></div>
+          <div class="oe-seal">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <defs>
+                <linearGradient id="oeWax" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffa8c0"/><stop offset=".5" stop-color="#eb6e94"/><stop offset="1" stop-color="#c44470"/>
+                </linearGradient>
+              </defs>
+              <path d="M40 12 C 48 2 67 3 72 17 C 80 25 78 40 70 47 C 72 62 58 73 45 69 C 35 80 19 75 14 63 C 2 58 -2 42 6 32 C 3 19 16 7 28 10 C 32 9 36 10 40 12 Z" fill="url(#oeWax)"/>
+              <circle cx="40" cy="41" r="24" fill="none" stroke="#ffd1de" stroke-width="2" opacity=".6"/>
+              <path d="M40 60 C 29 52 20 44 20 34 C 20 25 32 22 40 31 C 48 22 60 25 60 34 C 60 44 51 52 40 60 Z" fill="#ffd6e1"/>
+              <path d="M40 56 C 32 50 25 44 25 35 C 25 29 33 27 40 34 C 47 27 55 29 55 35 C 55 44 48 50 40 56 Z" fill="#df4f7f"/>
+              <path d="M22 24 Q 17 33 22 42" fill="none" stroke="#ffe2ea" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+            </svg>
+          </div>
+        </div>
+        <p class="opening-note" id="openingNote">A letter from your biggest admirer, with love</p>
+      </div>
+
+      <!-- the wish card itself -->
+      <div class="card-area" id="cardArea" inert>
+        <div class="wish-card" id="wishCard" role="group" aria-label="Birthday wish card for Sassu">
+          <span class="card-inner">
+            <span class="card-face card-front">
+              <img src="assets/birthday-poster.jpg" alt="Birthday poster reading Happy Birthday to my love, my favorite person, with photos of Sassu and the note You make ordinary days feel like magic" draggable="false">
+              <span class="card-sheen" aria-hidden="true"></span>
+            </span>
+            <span class="card-face card-back">
+              <span class="back-frame" aria-hidden="true"></span>
+              <span class="back-content">
+                <span class="back-kicker">A little wish for you</span>
+                <span class="back-title">Happy birthday,<br>My Sassu!</span>
+                <span class="back-body" id="backBody">
+                  <span class="msg-lead">I really want to say this properly today.</span>
+                  <span class="msg-p">I’m genuinely so fond of you—not just because I love you, but because of who you are. I love your personality, your caring nature, and the way you make even a dull day feel fun. You’re always supportive and have my back, and I really appreciate that. I’ve also seen how maturely you handle situations, even the messy ones—it’s something I truly admire in you.</span>
+                  <span class="msg-p">I know how much you love me, and I love you just as much. Honestly, I’m not as good as you at expressing it. I don’t like showing off in front of everyone—I’d rather keep our relationship between the two of us. So I may pull back in public sometimes, but it’s not because I feel any less. I’m trying to show it more when we’re alone.</span>
+                  <span class="msg-p">Even though I’m not there with you today, I’m wishing you an amazing birthday and a great year ahead from the bottom of my heart. And I really hope we keep growing together, just like this.</span>
+                  <span class="msg-p">You mean a lot to me. Hope your day is as special as you are. Happy birthday again! <span class="msg-heart">❤</span></span>
+                </span>
+                <span class="back-sign">
+                  <span class="sign-rule" aria-hidden="true"></span>
+                  <span class="sign-script">from your biggest admirer, with love</span>
+                </span>
+              </span>
+            </span>
+          </span>
+          <button class="card-flip" id="cardFlip" type="button" aria-pressed="false" aria-label="Tap the card to turn it over"></button>
+        </div>
+        <div class="card-caption" id="cardCaption">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="captionText">Tap the card to turn it over</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay-footnote" aria-hidden="true">made with love, for Sassu <span>♥</span></div>
+  </div>
+  <div class="sr-only" id="liveStatus" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

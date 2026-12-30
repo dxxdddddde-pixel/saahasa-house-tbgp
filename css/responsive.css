@@ -1,0 +1,178 @@
+/* ============================================================
+   RESPONSIVE + ACCESSIBILITY
+   ============================================================ */
+@media (max-width: 1120px) {
+  .house-wrap { left: -1vw; width: 48vw; }
+  .mailbox-zone { left: 48.5%; width: clamp(186px, 19vw, 235px); }
+}
+
+/* ---------- phones (portrait) ---------- */
+@media (max-width: 760px) {
+  .masthead { top: calc(env(safe-area-inset-top, 0px) + clamp(8px, 1.8vh, 16px)); width: 96vw; }
+  .masthead-ornament { height: 12px; gap: 10px; }
+  .orn-line { width: 42px; }
+  .masthead-ornament svg { width: 11px; height: 11px; }
+  .masthead-title { font-size: clamp(46px, 13vw, 66px); line-height: .96; }
+  .masthead-sub { font-size: clamp(11.5px, 3.1vw, 14px); margin-top: 1px; }
+
+  .moon { top: 12%; right: 7%; width: clamp(48px, 13vw, 70px); }
+  .moon-glow { top: 3%; right: -4%; width: 58vmin; height: 58vmin; }
+  .cloud-1 { top: 22%; height: 30px; opacity: .26; }
+  .cloud-2 { top: 38%; height: 36px; opacity: .3; }
+  .cloud-3 { top: 53%; height: 30px; opacity: .3; }
+
+  .house-wrap {
+    left: -5.5vw; bottom: auto; top: clamp(124px, 17.5vh, 172px);
+    width: min(73vw, 335px);
+  }
+  .garden-front { opacity: .95; }
+  .mailbox-zone {
+    left: 43%; bottom: max(10.5vh, 82px); width: clamp(176px, 48vw, 212px);
+  }
+  .action-dock {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 11px);
+    padding: 11px 16px 11px 14px; gap: 8px;
+    font-size: 11px; letter-spacing: .1em;
+  }
+
+  /* overlay on phones */
+  .overlay-topbar { padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 0; gap: 8px; }
+  .overlay-brand { font-size: clamp(21px, 6vw, 27px); gap: 5px; }
+  .overlay-close { padding: 8px 11px 8px 9px; font-size: 10.5px; letter-spacing: .09em; gap: 5px; }
+  .overlay-close svg { width: 13px; height: 13px; }
+  .overlay-footnote { display: none; }
+  .overlay-stage {
+    padding: calc(env(safe-area-inset-top, 0px) + 48px) 8px calc(env(safe-area-inset-bottom, 0px) + 10px);
+  }
+  .card-area { gap: 8px; }
+  .wish-card { width: min(94vw, calc((100dvh - 116px) * 0.5625), 430px); border-radius: 17px; }
+  .card-face { border-radius: 15px; }
+  .card-caption {
+    padding: 7px 12px; gap: 6px; font-size: 10.2px; letter-spacing: .09em; max-width: 94vw;
+  }
+  .card-caption svg { width: 13px; height: 13px; }
+  .opening-scene { padding: 58px 12px 30px; gap: 20px; }
+  .open-envelope { width: min(82vw, 360px); }
+  .opening-note { font-size: 14px; padding: 0 12px; }
+}
+
+@media (max-width: 380px) {
+  .masthead-title { font-size: clamp(43px, 12.6vw, 56px); }
+  .house-wrap { left: -7vw; width: 71vw; top: clamp(112px, 17vh, 150px); }
+  .mailbox-zone { left: 42%; width: clamp(162px, 47vw, 185px); bottom: max(10vh, 76px); }
+  .overlay-close span { display: none; }
+  .overlay-close { padding: 8px; }
+  .wish-card { width: min(95vw, calc((100dvh - 108px) * 0.5625), 400px); }
+  .back-kicker { letter-spacing: .16em; gap: 5px; }
+  .card-caption { font-size: 9.6px; letter-spacing: .08em; padding: 7px 10px; }
+}
+
+@media (max-width: 760px) and (max-height: 680px) {
+  .house-wrap { top: 112px; width: min(67vw, 290px); }
+  .masthead-sub { font-size: 11px; }
+  .masthead-title { font-size: clamp(42px, 11.8vw, 54px); }
+  .mailbox-zone { width: clamp(160px, 45vw, 190px); bottom: max(9.5vh, 74px); }
+  .overlay-topbar { padding-top: calc(env(safe-area-inset-top, 0px) + 7px); }
+  .overlay-stage { padding-top: calc(env(safe-area-inset-top, 0px) + 42px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 6px); }
+  .wish-card { width: min(94vw, calc((100dvh - 104px) * 0.5625), 400px); }
+}
+
+/* ---------- short landscape screens ---------- */
+@media (max-height: 740px) and (orientation: landscape) {
+  .masthead { top: 4px; width: 60vw; }
+  .masthead-ornament { display: none; }
+  .masthead-title { font-size: clamp(34px, 9.2vh, 52px); }
+  .masthead-sub { font-size: clamp(9.5px, 2.4vh, 13px); }
+  .moon { top: 8%; right: 9%; width: clamp(40px, 10vh, 64px); }
+  .house-wrap { left: 0.5vw; bottom: 0.5vh; top: auto; width: min(36vw, 72vh); }
+  .mailbox-zone { left: 47%; bottom: 44px; width: clamp(100px, min(30vh, 15vw), 200px); }
+  .action-dock { bottom: 6px; padding: 8px 13px; font-size: 9.6px; gap: 7px; }
+  .garden-front { opacity: .85; }
+
+  .overlay-topbar { padding: 6px 12px 0; }
+  .overlay-brand { font-size: clamp(21px, 2.4vw, 27px); }
+  .overlay-close { padding: 6px 10px 6px 8px; font-size: clamp(9.4px, .82vw, 10.5px); gap: 5px; }
+  .overlay-close svg { width: 12px; height: 12px; }
+  .overlay-footnote { display: none; }
+  .overlay-stage { padding: 34px 8px 5px; }
+  .card-area { gap: 5px; }
+  .card-caption { padding: 5px 11px; font-size: clamp(9.4px, .86vw, 11px); letter-spacing: .09em; gap: 5px; }
+  .card-caption svg { width: 12px; height: 12px; }
+
+  /* landscape card: wide flip card; poster stays whole on a blurred poster backdrop */
+  .wish-card {
+    width: min(94vw, 880px, calc((100dvh - 70px) * 2.28));
+    aspect-ratio: 2.28 / 1; border-radius: 16px;
+  }
+  .card-face { border-radius: 14px; }
+  .card-front { background: #1e0a1f; }
+  .card-front::before {
+    content: ''; position: absolute; inset: -10%;
+    background: url('../assets/birthday-poster.jpg') center / cover no-repeat;
+    filter: blur(16px) brightness(.52) saturate(1.18);
+  }
+  .card-front img { position: relative; z-index: 1; object-fit: contain; }
+  .back-content {
+    display: grid; grid-template-columns: 28% 1fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "kicker body" "title body" "sign body";
+    column-gap: 3cqw; padding: 3.4cqw 3.8cqw;
+  }
+  .back-kicker { grid-area: kicker; font-size: clamp(7px, 1.3cqw, 8.6px); letter-spacing: .13em; gap: 4px; }
+  .back-title { grid-area: title; margin: .22em 0 0; font-size: clamp(22px, 3.3cqw, 31px); line-height: 1; }
+  .back-body { grid-area: body; gap: .3em; }
+  .back-sign { grid-area: sign; align-self: end; width: 100%; padding-top: 0; gap: 1px; }
+  .sign-rule { width: 72%; margin-bottom: .24em; }
+  .sign-script { font-size: clamp(15px, 2.45cqw, 20px); }
+  .opening-scene { padding: 34px 12px 8px; gap: 8px; }
+  .open-envelope { width: min(62vw, 40vh * 1.56); }
+  .oe-address { font-size: clamp(15px, 2.2vw, 20px); }
+  .oe-peek-text { font-size: clamp(18px, 2.6vw, 24px); }
+  .oe-peek-heart { font-size: clamp(20px, 3.2vw, 28px); }
+  .oe-seal { width: clamp(44px, 13vh, 64px); }
+  .opening-note { font-size: 12px; }
+}
+
+/* ---------- short laptop windows: letter clears masthead and cat ---------- */
+@media (min-width: 761px) and (min-height: 741px) and (max-height: 800px) and (orientation: landscape) {
+  .masthead-title { font-size: clamp(52px, 9vh, 84px); }
+  .mailbox-zone.is-open .envelope-btn { transform: translate(-50%, -150%) scale(1) rotate(-2deg); }
+}
+
+/* ---------- coarse pointers: keep tap targets comfortable ---------- */
+@media (pointer: coarse) {
+  .overlay-close { min-height: 34px; }
+  .action-dock { min-height: 38px; }
+}
+
+/* ---------- high contrast + forced colors ---------- */
+@media (prefers-contrast: more) {
+  .action-dock, .overlay-close, .card-caption { background: #170a23; border-color: #ffe7b7; color: #fffaf0; }
+  .overlay-backdrop { background: #0d0516; }
+  .back-content { background: #fffaf3; }
+  .back-kicker { color: #74263d; }
+  .back-body, .back-title, .sign-script, .msg-lead { color: #2a0f1c; }
+  .back-frame { border-color: #74263d; }
+  .card-face { box-shadow: 0 0 0 2px #ffe7b7, 0 24px 60px rgba(4, 2, 12, .6); }
+}
+@media (forced-colors: active) {
+  .masthead-title { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: CanvasText; -webkit-text-fill-color: CanvasText; filter: none; }
+  .action-dock, .overlay-close, .card-caption, .card-face { border: 1px solid ButtonText; }
+  .card-flip:focus-visible, .overlay-close:focus-visible, .action-dock:focus-visible, .letterbox-btn:focus-visible, .envelope-btn:focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+  .dock-pulse { background: ButtonText; box-shadow: none; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+  .card-inner { transition-duration: .22s !important; }
+  .mailbox-door, .envelope-btn, .card-area, .opening-scene, .open-envelope,
+  .oe-flap, .oe-card-peek, .oe-seal, .wish-overlay, .card-face, .masthead, .house-wrap, .mailbox-zone {
+    transition-duration: .16s !important; transition-delay: 0s !important;
+  }
+  .envelope-btn, .wish-card, .card-inner, .card-face { will-change: auto; }
+}
